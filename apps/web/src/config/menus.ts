@@ -1,0 +1,131 @@
+import type { MenuItem } from '@/stores/permission'
+
+export const ALL_MENUS: MenuItem[] = [
+  {
+    id: 1,
+    name: '工作台',
+    code: 'dashboard',
+    path: '/dashboard',
+    icon: 'HomeFilled',
+    sort: 0,
+    children: [],
+  },
+  {
+    id: 2,
+    name: '汽车维修',
+    code: 'repair',
+    path: '/repair',
+    icon: 'Tools',
+    sort: 1,
+    children: [
+      { id: 21, name: '接车登记', code: 'repair:order', path: '/repair/order', icon: null, sort: 0, children: [] },
+      { id: 22, name: '维修派工', code: 'repair:dispatch', path: '/repair/dispatch', icon: null, sort: 1, children: [] },
+      { id: 23, name: '配件领料', code: 'repair:material', path: '/repair/material', icon: null, sort: 2, children: [] },
+      { id: 24, name: '维修结账', code: 'repair:settlement', path: '/repair/settlement', icon: null, sort: 3, children: [] },
+    ],
+  },
+  {
+    id: 3,
+    name: '仓库管理',
+    code: 'warehouse',
+    path: '/warehouse',
+    icon: 'Box',
+    sort: 2,
+    children: [
+      { id: 31, name: '配件档案', code: 'warehouse:material', path: '/warehouse/material', icon: null, sort: 0, children: [] },
+      { id: 32, name: '库存管理', code: 'warehouse:stock', path: '/warehouse/stock', icon: null, sort: 1, children: [] },
+      { id: 33, name: '入库管理', code: 'warehouse:inbound', path: '/warehouse/inbound', icon: null, sort: 2, children: [] },
+      { id: 34, name: '出库管理', code: 'warehouse:outbound', path: '/warehouse/outbound', icon: null, sort: 3, children: [] },
+      { id: 35, name: '库存盘点', code: 'warehouse:check', path: '/warehouse/check', icon: null, sort: 4, children: [] },
+    ],
+  },
+  {
+    id: 4,
+    name: '采购管理',
+    code: 'purchase',
+    path: '/purchase',
+    icon: 'ShoppingCart',
+    sort: 3,
+    children: [
+      { id: 41, name: '采购订单', code: 'purchase:order', path: '/purchase/order', icon: null, sort: 0, children: [] },
+      { id: 42, name: '采购入库', code: 'purchase:inbound', path: '/purchase/inbound', icon: null, sort: 1, children: [] },
+      { id: 43, name: '采购退货', code: 'purchase:return', path: '/purchase/return', icon: null, sort: 2, children: [] },
+      { id: 44, name: '供应商管理', code: 'purchase:supplier', path: '/purchase/supplier', icon: null, sort: 3, children: [] },
+    ],
+  },
+  {
+    id: 5,
+    name: '销售管理',
+    code: 'sales',
+    path: '/sales',
+    icon: 'Sell',
+    sort: 4,
+    children: [
+      { id: 51, name: '现款销售', code: 'sales:cash', path: '/sales/cash', icon: null, sort: 0, children: [] },
+      { id: 52, name: '客户管理', code: 'sales:customer', path: '/sales/customer', icon: null, sort: 1, children: [] },
+    ],
+  },
+  {
+    id: 6,
+    name: '财务管理',
+    code: 'finance',
+    path: '/finance',
+    icon: 'Money',
+    sort: 5,
+    children: [
+      { id: 61, name: '应付账款', code: 'finance:payable', path: '/finance/payable', icon: null, sort: 0, children: [] },
+      { id: 62, name: '付款登记', code: 'finance:payment', path: '/finance/payment', icon: null, sort: 1, children: [] },
+      { id: 63, name: '发票管理', code: 'finance:invoice', path: '/finance/invoice', icon: null, sort: 2, children: [] },
+    ],
+  },
+  {
+    id: 7,
+    name: '系统设置',
+    code: 'system',
+    path: '/system',
+    icon: 'Setting',
+    sort: 6,
+    children: [
+      { id: 71, name: '用户管理', code: 'system:user', path: '/system/user', icon: null, sort: 0, children: [] },
+      { id: 72, name: '角色权限', code: 'system:role', path: '/system/role', icon: null, sort: 1, children: [] },
+      { id: 73, name: '数据字典', code: 'system:dict', path: '/system/dict', icon: null, sort: 2, children: [] },
+      { id: 74, name: '审计日志', code: 'system:audit', path: '/system/audit', icon: null, sort: 3, children: [] },
+    ],
+  },
+]
+
+export const DEFAULT_PERMISSIONS = [
+  { id: 1, name: '工作台', code: 'dashboard', type: 'menu', parentId: null, path: '/dashboard', icon: 'HomeFilled', sort: 0 },
+  { id: 21, name: '接车登记', code: 'repair:order', type: 'menu', parentId: 2, path: '/repair/order', icon: null, sort: 0 },
+  { id: 22, name: '维修派工', code: 'repair:dispatch', type: 'menu', parentId: 2, path: '/repair/dispatch', icon: null, sort: 1 },
+  { id: 23, name: '配件领料', code: 'repair:material', type: 'menu', parentId: 2, path: '/repair/material', icon: null, sort: 2 },
+  { id: 24, name: '维修结账', code: 'repair:settlement', type: 'menu', parentId: 2, path: '/repair/settlement', icon: null, sort: 3 },
+  { id: 31, name: '配件档案', code: 'warehouse:material', type: 'menu', parentId: 3, path: '/warehouse/material', icon: null, sort: 0 },
+  { id: 32, name: '库存管理', code: 'warehouse:stock', type: 'menu', parentId: 3, path: '/warehouse/stock', icon: null, sort: 1 },
+  { id: 33, name: '入库管理', code: 'warehouse:inbound', type: 'menu', parentId: 3, path: '/warehouse/inbound', icon: null, sort: 2 },
+  { id: 34, name: '出库管理', code: 'warehouse:outbound', type: 'menu', parentId: 3, path: '/warehouse/outbound', icon: null, sort: 3 },
+  { id: 35, name: '库存盘点', code: 'warehouse:check', type: 'menu', parentId: 3, path: '/warehouse/check', icon: null, sort: 4 },
+  { id: 41, name: '采购订单', code: 'purchase:order', type: 'menu', parentId: 4, path: '/purchase/order', icon: null, sort: 0 },
+  { id: 42, name: '采购入库', code: 'purchase:inbound', type: 'menu', parentId: 4, path: '/purchase/inbound', icon: null, sort: 1 },
+  { id: 43, name: '采购退货', code: 'purchase:return', type: 'menu', parentId: 4, path: '/purchase/return', icon: null, sort: 2 },
+  { id: 44, name: '供应商管理', code: 'purchase:supplier', type: 'menu', parentId: 4, path: '/purchase/supplier', icon: null, sort: 3 },
+  { id: 51, name: '现款销售', code: 'sales:cash', type: 'menu', parentId: 5, path: '/sales/cash', icon: null, sort: 0 },
+  { id: 52, name: '客户管理', code: 'sales:customer', type: 'menu', parentId: 5, path: '/sales/customer', icon: null, sort: 1 },
+  { id: 61, name: '应付账款', code: 'finance:payable', type: 'menu', parentId: 6, path: '/finance/payable', icon: null, sort: 0 },
+  { id: 62, name: '付款登记', code: 'finance:payment', type: 'menu', parentId: 6, path: '/finance/payment', icon: null, sort: 1 },
+  { id: 63, name: '发票管理', code: 'finance:invoice', type: 'menu', parentId: 6, path: '/finance/invoice', icon: null, sort: 2 },
+  { id: 71, name: '用户管理', code: 'system:user', type: 'menu', parentId: 7, path: '/system/user', icon: null, sort: 0 },
+  { id: 72, name: '角色权限', code: 'system:role', type: 'menu', parentId: 7, path: '/system/role', icon: null, sort: 1 },
+  { id: 73, name: '数据字典', code: 'system:dict', type: 'menu', parentId: 7, path: '/system/dict', icon: null, sort: 2 },
+]
+
+export function getParentMenus(): { id: number; name: string; code: string }[] {
+  return [
+    { id: 2, name: '汽车维修', code: 'repair' },
+    { id: 3, name: '仓库管理', code: 'warehouse' },
+    { id: 4, name: '采购管理', code: 'purchase' },
+    { id: 5, name: '销售管理', code: 'sales' },
+    { id: 6, name: '财务管理', code: 'finance' },
+    { id: 7, name: '系统设置', code: 'system' },
+  ]
+}

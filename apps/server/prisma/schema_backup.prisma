@@ -1,0 +1,371 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CarInf {
+  id            Int       @id @default(autoincrement()) @map("N")
+  carNo         String?   @map("CarNo") @db.VarChar(20)
+  descript      String?   @map("Descript") @db.VarChar(100)
+  model         String?   @map("Model") @db.VarChar(100)
+  stand         String?   @map("Stand") @db.VarChar(100)
+  carType       String?   @map("Car_type") @db.VarChar(50)
+  color         String?   @map("Color") @db.VarChar(20)
+  noCj          String?   @map("No_cj") @db.VarChar(50)
+  noFdj         String?   @map("No_fdj") @db.VarChar(50)
+  carmanTypeN   Int?      @map("Carman_type_N")
+  carman        String?   @map("Carman") @db.VarChar(50)
+  telCarman     String?   @map("Tel_carman") @db.VarChar(30)
+  addressCarman String?   @map("Address_carman") @db.VarChar(200)
+  man           String?   @map("Man") @db.VarChar(50)
+  tel           String?   @map("Tel") @db.VarChar(30)
+  area          String?   @map("Area") @db.VarChar(50)
+  dateBuy       DateTime? @map("Date_buy")
+  email         String?   @map("Email") @db.VarChar(100)
+  postcode      String?   @map("Postcode") @db.VarChar(10)
+  dateBxZ       DateTime? @map("Date_bx_z")
+  companyBx     String?   @map("Company_bx") @db.VarChar(100)
+  salor         String?   @map("Salor") @db.VarChar(50)
+  bz            String?   @map("Bz") @db.VarChar(200)
+  zfFlage       Boolean?  @map("ZfFlage") @default(false)
+  repairOrders  Carrepairorder[]
+  
+  @@map("car_inf")
+}
+
+model CarType {
+  id        Int      @id @default(autoincrement()) @map("N")
+  name      String?  @map("Name") @db.VarChar(50)
+  zfFlage   Boolean? @map("ZfFlage") @default(false)
+  
+  @@map("car_type")
+}
+
+model Carrepairorder {
+  id              Int       @id @default(autoincrement()) @map("N")
+  orderNo         String?   @map("OrderNo") @db.VarChar(20)
+  orderDate       DateTime? @map("OrderDate")
+  carInfN         Int?      @map("Car_inf_N")
+  manSend         String?   @map("Man_send") @db.VarChar(50)
+  telSend         String?   @map("Tel_send") @db.VarChar(30)
+  quantityOil     Decimal?  @map("Quantity_oil") @db.Decimal(10, 2)
+  quantityRun     Int?      @map("Quantity_run")
+  carrepairType   String?   @map("Carrepair_type") @db.VarChar(50)
+  dateIn          DateTime? @map("Date_in")
+  timeIn          String?   @map("Time_in") @db.VarChar(10)
+  datePre         DateTime? @map("Date_pre")
+  timePre         String?   @map("Time_pre") @db.VarChar(10)
+  bzRepair        String?   @map("Bz_repair") @db.VarChar(500)
+  salor           String?   @map("Salor") @db.VarChar(50)
+  operator        String?   @map("Operator") @db.VarChar(50)
+  bz              String?   @map("Bz") @db.VarChar(200)
+  zfFlage         Boolean?  @map("ZfFlage") @default(false)
+  flagePass       Boolean?  @map("Flage_pass") @default(false)
+  operatorPass    String?   @map("Operator_pass") @db.VarChar(50)
+  datePass        DateTime? @map("Date_pass")
+  flageFinish     Boolean?  @map("Flage_finish") @default(false)
+  operatorFinish  String?   @map("Operator_finish") @db.VarChar(50)
+  dateFinish      DateTime? @map("Date_finish")
+  timeFinish      String?   @map("Time_finish") @db.VarChar(10)
+  
+  carInf          CarInf?   @relation(fields: [carInfN], references: [id])
+  
+  @@map("carrepairorder")
+}
+
+model Carrepairordercontent {
+  id              Int      @id @default(autoincrement()) @map("N")
+  orderNo         String?  @map("OrderNo") @db.VarChar(20)
+  itemNo          Int?     @map("ItemNo")
+  carrepairXmN    Int?     @map("Carrepair_xm_N")
+  descript        String?  @map("Descript") @db.VarChar(200)
+  price           Decimal? @db.Decimal(12, 2)
+  quantity        Decimal? @db.Decimal(10, 2)
+  amount          Decimal? @db.Decimal(12, 2)
+  remark          String?  @db.VarChar(200)
+  
+  @@map("carrepairordercontent")
+}
+
+model CargoInf {
+  id              Int       @id @default(autoincrement()) @map("N")
+  partCode        String?   @map("Part_code") @db.VarChar(50)
+  descript        String?   @map("Descript") @db.VarChar(200)
+  partCodeCs      String?   @map("Part_code_cs") @db.VarChar(50)
+  ecode           String?   @map("Ecode") @db.VarChar(50)
+  quantityEcode   Int?      @map("Quantity_ecode")
+  cargoTypeN      Int?      @map("Cargo_type_N")
+  model           String?   @map("Model") @db.VarChar(100)
+  stand           String?   @map("Stand") @db.VarChar(100)
+  color           String?   @db.VarChar(50)
+  pinyin          String?   @db.VarChar(100)
+  dw              String?   @db.VarChar(10)
+  storageInfN     Int?      @map("Storage_inf_N")
+  factory         String?   @db.VarChar(100)
+  priceSell       Decimal?  @map("Price_sell") @db.Decimal(12, 2)
+  priceBuy        Decimal?  @map("Price_buy") @db.Decimal(12, 2)
+  sellPrice       Decimal?  @map("Sell_price") @db.Decimal(12, 2)
+  buyPrice        Decimal?  @map("Buy_price") @db.Decimal(12, 2)
+  flagePrice      Boolean?  @map("Flage_Price") @default(false)
+  bz              String?   @db.VarChar(200)
+  tcSell          Decimal?  @map("Tc_sell") @db.Decimal(10, 2)
+  opr             String?   @db.VarChar(50)
+  dateOpr         DateTime? @map("Date_opr")
+  oprEdit         String?   @map("Opr_edit") @db.VarChar(50)
+  dateOprEdit     DateTime? @map("Date_opr_edit")
+  
+  @@map("cargo_inf")
+}
+
+model CargoType {
+  id        Int      @id @default(autoincrement()) @map("N")
+  name      String?  @map("Name") @db.VarChar(50)
+  zfFlage   Boolean? @map("ZfFlage") @default(false)
+  
+  @@map("cargo_type")
+}
+
+model Stock {
+  id            Int      @id @default(autoincrement()) @map("N")
+  cargoInfN     Int?     @map("Cargo_inf_N")
+  storageInfN   Int?     @map("Storage_inf_N")
+  quantity      Decimal? @db.Decimal(12, 2)
+  quantityFreeze Decimal? @map("Quantity_freeze") @db.Decimal(12, 2)
+  zfFlage       Boolean? @map("ZfFlage") @default(false)
+  
+  @@map("stock")
+}
+
+model StorageInf {
+  id        Int      @id @default(autoincrement()) @map("N")
+  name      String?  @map("Name") @db.VarChar(50)
+  address   String?  @db.VarChar(200)
+  man       String?  @db.VarChar(50)
+  tel       String?  @db.VarChar(30)
+  bz        String?  @db.VarChar(200)
+  zfFlage   Boolean? @map("ZfFlage") @default(false)
+  
+  @@map("storage_inf")
+}
+
+model Supplier {
+  id          Int       @id @default(autoincrement()) @map("N")
+  supplier    String?   @db.VarChar(100)
+  code        String?   @db.VarChar(50)
+  pinyin      String?   @db.VarChar(100)
+  type        String?   @db.VarChar(50)
+  pyIndex     String?   @map("PyIndex") @db.VarChar(10)
+  ttlName     String?   @map("TtlName") @db.VarChar(100)
+  area        String?   @db.VarChar(50)
+  man         String?   @db.VarChar(50)
+  tel         String?   @db.VarChar(30)
+  fax         String?   @db.VarChar(30)
+  postcode    String?   @db.VarChar(10)
+  address     String?   @db.VarChar(200)
+  bank        String?   @db.VarChar(100)
+  accout      String?   @db.VarChar(50)
+  taxNo       String?   @db.VarChar(50)
+  note        String?   @db.VarChar(500)
+  addRate     Decimal?  @map("Add_rate") @db.Decimal(5, 2)
+  mobilePhone String?   @map("Mobile_phone") @db.VarChar(30)
+  zfFlage     Boolean?  @map("ZfFlage") @default(false)
+  
+  @@map("supplier")
+}
+
+model SupplierType {
+  id        Int      @id @default(autoincrement()) @map("N")
+  name      String?  @map("Name") @db.VarChar(50)
+  zfFlage   Boolean? @map("ZfFlage") @default(false)
+  
+  @@map("supplier_type")
+}
+
+model Customer {
+  id        Int       @id @default(autoincrement()) @map("N")
+  customer  String?   @db.VarChar(100)
+  code      String?   @db.VarChar(50)
+  pinyin    String?   @db.VarChar(100)
+  type      String?   @db.VarChar(50)
+  pyIndex   String?   @map("PyIndex") @db.VarChar(10)
+  ttlName   String?   @map("TtlName") @db.VarChar(100)
+  area      String?   @db.VarChar(50)
+  man       String?   @db.VarChar(50)
+  tel       String?   @db.VarChar(30)
+  fax       String?   @db.VarChar(30)
+  postcode  String?   @db.VarChar(10)
+  address   String?   @db.VarChar(200)
+  bank      String?   @db.VarChar(100)
+  accout    String?   @db.VarChar(50)
+  taxNo     String?   @db.VarChar(50)
+  note      String?   @db.VarChar(500)
+  zfFlage   Boolean?  @map("ZfFlage") @default(false)
+  
+  @@map("customer")
+}
+
+model CustomerType {
+  id        Int      @id @default(autoincrement()) @map("N")
+  name      String?  @map("Name") @db.VarChar(50)
+  zfFlage   Boolean? @map("ZfFlage") @default(false)
+  
+  @@map("customer_type")
+}
+
+model Employee {
+  id        Int       @id @default(autoincrement()) @map("N")
+  name      String?   @map("Name") @db.VarChar(50)
+  code      String?   @db.VarChar(20)
+  sex       String?   @db.VarChar(2)
+  birthday  DateTime? @db.Date
+  idCard    String?   @map("IdCard") @db.VarChar(20)
+  mobile    String?   @db.VarChar(20)
+  tel       String?   @db.VarChar(20)
+  address   String?   @db.VarChar(200)
+  departmentN Int?    @map("Department_N")
+  position String?   @db.VarChar(50)
+  dateIn   DateTime? @map("Date_in")
+  dateOut  DateTime? @map("Date_out")
+  status   String?   @db.VarChar(10)
+  bz       String?   @db.VarChar(200)
+  zfFlage  Boolean?  @map("ZfFlage") @default(false)
+  
+  @@map("employee")
+}
+
+model Department {
+  id        Int      @id @default(autoincrement()) @map("N")
+  name      String?  @map("Name") @db.VarChar(50)
+  parentId  Int?     @map("ParentId")
+  bz        String?  @db.VarChar(200)
+  zfFlage   Boolean? @map("ZfFlage") @default(false)
+  
+  @@map("department")
+}
+
+model Buyorder {
+  id          Int       @id @default(autoincrement()) @map("N")
+  orderNo     String?   @map("OrderNo") @db.VarChar(20)
+  orderDate   DateTime? @map("OrderDate")
+  supplierN   Int?      @map("Supplier_N")
+  totalAmount Decimal?  @map("TotalAmount") @db.Decimal(12, 2)
+  status      String?   @db.VarChar(20)
+  operator    String?   @db.VarChar(50)
+  bz          String?   @db.VarChar(200)
+  zfFlage     Boolean?  @map("ZfFlage") @default(false)
+  
+  @@map("buyorder")
+}
+
+model Buyordercontent {
+  id          Int      @id @default(autoincrement()) @map("N")
+  orderNo     String?  @map("OrderNo") @db.VarChar(20)
+  itemNo      Int?     @map("ItemNo")
+  cargoInfN   Int?     @map("Cargo_inf_N")
+  quantity    Decimal? @db.Decimal(10, 2)
+  price       Decimal? @db.Decimal(12, 2)
+  amount      Decimal? @db.Decimal(12, 2)
+  
+  @@map("buyordercontent")
+}
+
+model Sellorder {
+  id          Int       @id @default(autoincrement()) @map("N")
+  orderNo     String?   @map("OrderNo") @db.VarChar(20)
+  orderDate   DateTime? @map("OrderDate")
+  customerN   Int?      @map("Customer_N")
+  totalAmount Decimal?  @map("TotalAmount") @db.Decimal(12, 2)
+  status      String?   @db.VarChar(20)
+  operator    String?   @db.VarChar(50)
+  bz          String?   @db.VarChar(200)
+  zfFlage     Boolean?  @map("ZfFlage") @default(false)
+  
+  @@map("sellorder")
+}
+
+model Sellordercontent {
+  id          Int      @id @default(autoincrement()) @map("N")
+  orderNo     String?  @map("OrderNo") @db.VarChar(20)
+  itemNo      Int?     @map("ItemNo")
+  cargoInfN   Int?     @map("Cargo_inf_N")
+  quantity    Decimal? @db.Decimal(10, 2)
+  price       Decimal? @db.Decimal(12, 2)
+  amount      Decimal? @db.Decimal(12, 2)
+  
+  @@map("sellordercontent")
+}
+
+model Carrepairfina {
+  id          Int       @id @default(autoincrement()) @map("N")
+  orderNo     String?   @map("OrderNo") @db.VarChar(20)
+  finaDate    DateTime? @map("FinaDate")
+  totalAmount Decimal?  @map("TotalAmount") @db.Decimal(12, 2)
+  payMethod   String?   @map("PayMethod") @db.VarChar(50)
+  status      String?   @db.VarChar(20)
+  operator    String?   @db.VarChar(50)
+  bz          String?   @db.VarChar(200)
+  zfFlage     Boolean?  @map("ZfFlage") @default(false)
+  
+  @@map("carrepairfina")
+}
+
+model Carrepairfinacontent {
+  id          Int      @id @default(autoincrement()) @map("N")
+  orderNo     String?  @map("OrderNo") @db.VarChar(20)
+  itemNo      Int?     @map("ItemNo")
+  cargoInfN   Int?     @map("Cargo_inf_N")
+  quantity    Decimal? @db.Decimal(10, 2)
+  price       Decimal? @db.Decimal(12, 2)
+  amount      Decimal? @db.Decimal(12, 2)
+  
+  @@map("carrepairfinacontent")
+}
+
+model Actor {
+  id        Int      @id @default(autoincrement()) @map("N")
+  userId    String?  @map("UserId") @db.VarChar(50)
+  userName  String?  @map("UserName") @db.VarChar(50)
+  password  String?  @db.VarChar(100)
+  roleId    Int?     @map("RoleId")
+  bz        String?  @db.VarChar(200)
+  zfFlage   Boolean? @map("ZfFlage") @default(false)
+  
+  @@map("actor")
+}
+
+model Ysk {
+  id          Int       @id @default(autoincrement()) @map("N")
+  customerN   Int?      @map("Customer_N")
+  amount      Decimal?  @db.Decimal(12, 2)
+  date        DateTime? @db.Date
+  bz          String?   @db.VarChar(200)
+  
+  @@map("ysk")
+}
+
+model Yfk {
+  id          Int       @id @default(autoincrement()) @map("N")
+  supplierN   Int?      @map("Supplier_N")
+  amount      Decimal?  @db.Decimal(12, 2)
+  date        DateTime? @db.Date
+  bz          String?   @db.VarChar(200)
+  
+  @@map("yfk")
+}
+
+model Company {
+  id        Int      @id @default(autoincrement()) @map("N")
+  name      String?  @map("Name") @db.VarChar(100)
+  address   String?  @db.VarChar(200)
+  tel       String?  @db.VarChar(30)
+  fax       String?  @db.VarChar(30)
+  bank      String?  @db.VarChar(100)
+  accout    String?  @db.VarChar(50)
+  taxNo     String?  @db.VarChar(50)
+  
+  @@map("company")
+}

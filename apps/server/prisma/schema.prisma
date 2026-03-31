@@ -1,0 +1,2101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model area {
+  id   Int     @id @default(autoincrement()) @map("N")
+  Area String?
+
+  @@map("area")
+}
+
+model buykp {
+  id            Int      @id @default(autoincrement()) @map("N")
+  KpNo          String?
+  KpDate        String?
+  Supplier_N    Int?
+  Money_kp      Decimal?
+  Invoicetype   String?
+  Money_tax     Decimal?
+  No_kp         String?
+  Operator      String?
+  Date_opr      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+  Bz_pass       String?
+
+  @@map("buykp")
+}
+
+model buykpcontent {
+  id          Int      @id @default(autoincrement()) @map("N")
+  KpNo        String?
+  N_source    Int?
+  Type_source String?
+  Quantity    Decimal?
+
+  @@map("buykpcontent")
+}
+
+model buyorder {
+  id              Int      @id @default(autoincrement()) @map("N")
+  OrderNo         String?
+  OrderDate       String?
+  No_order        String?
+  Date_order      String?
+  Model_order     String?
+  Supplier_N      Int?
+  Invoicetype     String?
+  Model_pay       String?
+  Package         String?
+  PayDateLine     String?
+  DeliveryDate    String?
+  DeliveryAddr    String?
+  Salor           String?
+  Operator        String?
+  Bz              String?
+  ZfFlage         Boolean?
+  Flage_pass      Boolean?
+  Operator_pass   String?
+  Date_pass       String?
+  Flage_finish    Boolean?
+  Operator_finish String?
+  Date_finish     String?
+
+  @@map("buyorder")
+}
+
+model buypay {
+  id             Int      @id @default(autoincrement()) @map("N")
+  PayNo          String?
+  PayDate        String?
+  Supplier_N     Int?
+  Company_base_N Int?
+  Money_kp       Decimal?
+  Date_kp        String?
+  Invoicetype    String?
+  Money_pay      Decimal?
+  Money_cash     Decimal?
+  Paymethod      String?
+  No_pay         String?
+  Operator       String?
+  Date_opr       String?
+  Bz             String?
+  ZfFlage        Boolean?
+  Flage_pass     Boolean?
+  Operator_pass  String?
+  Date_pass      String?
+  Bz_pass        String?
+
+  @@map("buypay")
+}
+
+model buypaycontent {
+  id          Int     @id @default(autoincrement()) @map("N")
+  PayNo       String?
+  N_source    Int?
+  Type_source String?
+
+  @@map("buypaycontent")
+}
+
+model buyreturn {
+  id            Int      @id @default(autoincrement()) @map("N")
+  ReturnNo      String?
+  ReturnDate    String?
+  Supplier_N    Int?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pay     Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+  Flage_pk      Boolean?
+  Operator_pk   String?
+  Date_pk       String?
+
+  @@map("buyreturn")
+}
+
+model buysend {
+  id            Int      @id @default(autoincrement()) @map("N")
+  SendNo        String?
+  SendDate      String?
+  Supplier_N    Int?
+  Invoicetype   String?
+  DeliveryAddr  String?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+  Flage_pk      Boolean?
+  Operator_pk   String?
+  Date_pk       String?
+
+  @@map("buysend")
+}
+
+model car_inf {
+  id             Int      @id @default(autoincrement()) @map("N")
+  CarNo          String?
+  Descript       String?
+  Model          String?
+  Stand          String?
+  Car_type       String?
+  Color          String?
+  No_cj          String?
+  No_fdj         String?
+  Carman_type_N  Int?
+  Carman         String?
+  Tel_carman     String?
+  Address_carman String?
+  Man            String?
+  Tel            String?
+  Area           String?
+  Date_buy       String?
+  Email          String?
+  Postcode       String?
+  Date_bx_z      String?
+  Company_bx     String?
+  Salor          String?
+  Bz             String?
+  ZfFlage        Boolean?
+
+  @@map("car_inf")
+}
+
+model car_type {
+  id       Int     @id @default(autoincrement()) @map("N")
+  Car_type String?
+
+  @@map("car_type")
+}
+
+model carrepair_back {
+  id             Int     @id @default(autoincrement()) @map("N")
+  Car_inf_N      Int?
+  Date_back      String?
+  Date_warn      String?
+  Title          String?
+  Bz_back        String?
+  Bz_better      String?
+  Result         String?
+  Quantity_salor Int?
+  Operator       String?
+  Date_opr       String?
+
+  @@map("carrepair_back")
+}
+
+model carrepair_type {
+  id             Int     @id @default(autoincrement()) @map("N")
+  Carrepair_type String?
+
+  @@map("carrepair_type")
+}
+
+model carrepair_xm {
+  id                Int      @id @default(autoincrement()) @map("N")
+  Carrepair_xm_type String?
+  Carrepair_xm      String?
+  Price_sell        Decimal?
+  Dw                String?
+
+  @@map("carrepair_xm")
+}
+
+model carrepair_xm_child {
+  id                      Int      @id @default(autoincrement()) @map("N")
+  Carrepair_xm_N          Int?
+  Carrepair_xm_child_type String?
+  Carrepair_xm_child      String?
+  Price_sell              Decimal?
+  Dw                      String?
+
+  @@map("carrepair_xm_child")
+}
+
+model carrepair_xm_type {
+  id                Int     @id @default(autoincrement()) @map("N")
+  Carrepair_xm_type String?
+  Num               Int?
+
+  @@map("carrepair_xm_type")
+}
+
+model carrepairfact {
+  id            Int      @id @default(autoincrement()) @map("N")
+  FactNo        String?
+  FactDate      String?
+  OrderNo       String?
+  Date_fact_s   String?
+  Time_fact_s   String?
+  Date_fact_z   String?
+  Time_fact_z   String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("carrepairfact")
+}
+
+model carrepairorder {
+  id              Int      @id @default(autoincrement()) @map("N")
+  OrderNo         String?
+  OrderDate       String?
+  Car_inf_N       Int?
+  Man_send        String?
+  Tel_send        String?
+  Quantity_oil    Decimal?
+  Quantity_run    Decimal?
+  Carrepair_type  String?
+  Date_in         String?
+  Time_in         String?
+  Date_pre        String?
+  Time_pre        String?
+  Bz_repair       String?
+  Salor           String?
+  Operator        String?
+  Bz              String?
+  ZfFlage         Boolean?
+  Flage_pass      Boolean?
+  Operator_pass   String?
+  Date_pass       String?
+  Flage_finish    Boolean?
+  Operator_finish String?
+  Date_finish     String?
+  Time_finish     String?
+
+  @@map("carrepairorder")
+}
+
+model carrepairordercontent {
+  id             Int      @id @default(autoincrement()) @map("N")
+  OrderNo        String?
+  ItemNo         Int?
+  Carrepair_xm_N Int?
+  Descript       String?
+  Price          Decimal?
+  Quantity       Decimal?
+  Amount         Decimal?
+
+  @@map("carrepairordercontent")
+}
+
+model carrepairstockout {
+  id            Int      @id @default(autoincrement()) @map("N")
+  FactsoNo      String?
+  FactsoDate    String?
+  FactNo        String?
+  Department_N  Int?
+  Worker        String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("carrepairstockout")
+}
+
+model carrepairstockoutreturn {
+  id            Int      @id @default(autoincrement()) @map("N")
+  FactsorNo     String?
+  FactsorDate   String?
+  Department_N  Int?
+  Worker        String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("carrepairstockoutreturn")
+}
+
+model company {
+  id           Int     @id @default(autoincrement()) @map("N")
+  Id           Int?
+  Company      String?
+  Pinyin       String?
+  Type         String?
+  PyIndex      String?
+  TtlName      String?
+  Area         String?
+  Man          String?
+  Tel          String?
+  Fax          String?
+  Postcode     String?
+  Address      String?
+  Bank         String?
+  Accout       String?
+  TaxNo        String?
+  Note         String?
+  Add_rate     Int?
+  Mobile_phone String?
+
+  @@map("company")
+}
+
+model company_base {
+  id         Int      @id @default(autoincrement()) @map("N")
+  Bank       String?
+  Money_base Decimal?
+  Bz         String?
+
+  @@map("company_base")
+}
+
+model customer {
+  id              Int      @id @default(autoincrement()) @map("N")
+  Id              Int?
+  Customer        String?
+  Code            String?
+  Pinyin          String?
+  Birthday        String?
+  Customer_type_N Int?
+  PyIndex         String?
+  TtlName         String?
+  Area            String?
+  Man             String?
+  Mp              String?
+  Zw              String?
+  Tel             String?
+  Fax             String?
+  QQ              String?
+  Email           String?
+  Postcode        String?
+  Address         String?
+  Bank            String?
+  Accout          String?
+  TaxNo           String?
+  Note            String?
+  Add_rate        Int?
+  Mobile_phone    String?
+  Money_base      Decimal?
+  Pre_s_money     Decimal?
+  Pre_f_money     Decimal?
+  Employee_N      Int?
+  Flage_pass      Boolean?
+  Operator_pass   String?
+  Date_pass       String?
+
+  @@map("customer")
+}
+
+model customer_c {
+  id           Int      @id @default(autoincrement()) @map("N")
+  Id           Int?
+  Name         String?
+  Code         String?
+  Pinyin       String?
+  Birthday     String?
+  Type         String?
+  PyIndex      String?
+  TtlName      String?
+  Area         String?
+  Man_company  String?
+  Tel_company  String?
+  Man          String?
+  Tel          String?
+  Fax          String?
+  Postcode     String?
+  Address      String?
+  Bank         String?
+  Accout       String?
+  TaxNo        String?
+  Note         String?
+  Add_rate     Int?
+  Mobile_phone String?
+  Pre_s_money  Decimal?
+  Pre_f_money  Decimal?
+  Employee_N   Int?
+  Url          String?
+  QQ           String?
+  Hy           String?
+  Product      String?
+  Method       String?
+  Bz           String?
+  Salor        String?
+  Date_c       String?
+  Product_p    String?
+  ZfFlage      Boolean?
+
+  @@map("customer_c")
+}
+
+model customer_gz {
+  id         Int     @id @default(autoincrement()) @map("N")
+  Customer_N Int?
+  Date_gz    String?
+  Date_warn  String?
+  Content    String?
+  Result     String?
+
+  @@map("customer_gz")
+}
+
+model customer_man {
+  id         Int     @id @default(autoincrement()) @map("N")
+  Customer_N Int?
+  Man        String?
+  Zw         String?
+  Tel        String?
+  Phone      String?
+  Bz         String?
+
+  @@map("customer_man")
+}
+
+model customer_meet {
+  id              Int      @id @default(autoincrement()) @map("N")
+  Date_meet       String?
+  Customer_my_N   Int?
+  Salor           String?
+  Man             String?
+  Content         String?
+  Result          String?
+  Date_meet_year  String?
+  Date_meet_month String?
+  Bz              String?
+  Flage_m         Boolean?
+
+  @@map("customer_meet")
+}
+
+model customer_my {
+  id           Int      @id @default(autoincrement()) @map("N")
+  Id           Int?
+  Name         String?
+  Code         String?
+  Pinyin       String?
+  Birthday     String?
+  Type         String?
+  PyIndex      String?
+  TtlName      String?
+  Area         String?
+  Man_company  String?
+  Tel_company  String?
+  Man          String?
+  Tel          String?
+  Fax          String?
+  Postcode     String?
+  Address      String?
+  Bank         String?
+  Accout       String?
+  TaxNo        String?
+  Note         String?
+  Add_rate     Int?
+  Mobile_phone String?
+  Pre_s_money  Decimal?
+  Pre_f_money  Decimal?
+  Employee_N   Int?
+  Url          String?
+  QQ           String?
+  Hy           String?
+  Product      String?
+  Method       String?
+  Operator     String?
+  Date_opr     String?
+  Date_p       String?
+  Bz           String?
+  Product_p    String?
+  Flage_a      Boolean?
+  Flage_p      Boolean?
+  ZfFlage      Boolean?
+
+  @@map("customer_my")
+}
+
+model customer_photo {
+  id               Int    @id @default(autoincrement()) @map("N")
+  Customer_N       Int?
+  Customer_photo_a Bytes?
+  Customer_photo_b Bytes?
+  Customer_photo_c Bytes?
+  Customer_photo_d Bytes?
+
+  @@map("customer_photo")
+}
+
+model customer_public {
+  id           Int      @id @default(autoincrement()) @map("N")
+  Id           Int?
+  Name         String?
+  Code         String?
+  Pinyin       String?
+  Birthday     String?
+  Type         String?
+  PyIndex      String?
+  TtlName      String?
+  Area         String?
+  Man_company  String?
+  Tel_company  String?
+  Man          String?
+  Tel          String?
+  Fax          String?
+  Postcode     String?
+  Address      String?
+  Bank         String?
+  Accout       String?
+  TaxNo        String?
+  Note         String?
+  Add_rate     Int?
+  Mobile_phone String?
+  Pre_s_money  Decimal?
+  Pre_f_money  Decimal?
+  Employee_N   Int?
+  Url          String?
+  QQ           String?
+  Hy           String?
+  Product      String?
+  Method       String?
+  Bz           String?
+
+  @@map("customer_public")
+}
+
+model customer_salor_line {
+  id        Int     @id @default(autoincrement()) @map("N")
+  Date_line String?
+  Record    String?
+  Name      String?
+  Content   String?
+  Date_r    String?
+
+  @@map("customer_salor_line")
+}
+
+model customer_type {
+  id            Int     @id @default(autoincrement()) @map("N")
+  Customer_type String?
+
+  @@map("customer_type")
+}
+
+model dataup {
+  id   Int     @id @default(autoincrement()) @map("N")
+  Id   String?
+  Path String?
+
+  @@map("dataup")
+}
+
+model dayrecord {
+  id          Int     @id @default(autoincrement()) @map("N")
+  Rec_state   String?
+  RecDate     String?
+  Rec_content String?
+  Date_warn   String?
+  Bz          String?
+  Operator    String?
+
+  @@map("dayrecord")
+}
+
+model department {
+  id              Int     @id @default(autoincrement()) @map("N")
+  Department_root Int?
+  Department      String?
+  Flage           Int?
+
+  @@map("department")
+}
+
+model dw {
+  id Int     @id @default(autoincrement()) @map("N")
+  Dw String?
+
+  @@map("dw")
+}
+
+model email_receive {
+  id    Int     @id @default(autoincrement()) @map("N")
+  Email String?
+
+  @@map("email_receive")
+}
+
+model email_send {
+  id    Int     @id @default(autoincrement()) @map("N")
+  Email String?
+  Id    String?
+  Psw   String?
+  Smtp  String?
+
+  @@map("email_send")
+}
+
+model employee {
+  id           Int      @id @default(autoincrement()) @map("N")
+  Name_root    Int?
+  Name         String?
+  Department_N Int?
+  E_code       String?
+  Sex          String?
+  Birthday     String?
+  Study        String?
+  Tel          String?
+  Work_tel     String?
+  Address      String?
+  Zw           String?
+  Zc           String?
+  Id_code      String?
+  Nation       String?
+  Marry        String?
+  Politics     String?
+  Height       Decimal?
+  Weight       Decimal?
+  BirthPlace   String?
+  Email        String?
+  QQ           String?
+  GraduateDate String?
+  Profession   String?
+  School       String?
+  Type         String?
+  Level_gz     String?
+  Base_gz      Decimal?
+  BeginDate    String?
+  NormalDate   String?
+  LeaveDate    String?
+  Skill        String?
+  Alanguage    String?
+  Bank         String?
+  BankId       String?
+  OldId        String?
+  HospitalId   String?
+  Photo        Bytes?
+  Bz           String?
+  Flage_zz     Boolean?
+
+  @@map("employee")
+}
+
+model expressorder {
+  id              Int      @id @default(autoincrement()) @map("N")
+  OrderNo         String?
+  OrderDate       String?
+  Order_code      String?
+  Department      String?
+  Salor           String?
+  Company_express String?
+  Paymothed       String?
+  Send            String?
+  Send_address    String?
+  Send_man        String?
+  Send_tel        String?
+  Receive         String?
+  Receive_address String?
+  Receive_man     String?
+  Receive_tel     String?
+  Receive_code    String?
+  Content         String?
+  Type_express    String?
+  Quantity        Decimal?
+  Weight          Decimal?
+  Money_ps        Decimal?
+  Money           Decimal?
+  Total_money     Decimal?
+  Bz              String?
+  Flage_hx        Boolean?
+  Operator        String?
+  ZfFlage         Boolean?
+
+  @@map("expressorder")
+}
+
+model factbuyorder {
+  id              Int      @id @default(autoincrement()) @map("N")
+  OrderNo         String?
+  OrderDate       String?
+  No_order        String?
+  Date_order      String?
+  Model_order     String?
+  Supplier_N      Int?
+  Customer_N      Int?
+  InvoiceType     String?
+  Model_pay       String?
+  Package         String?
+  PayDateLine     String?
+  DeliveryDate    String?
+  DeliveryAddr    String?
+  Salor           String?
+  Operator        String?
+  Bz              String?
+  ZfFlage         Boolean?
+  Flage_wl        Boolean?
+  Operator_wl     String?
+  Date_wl         String?
+  Flage_pass      Boolean?
+  Operator_pass   String?
+  Date_pass       String?
+  Flage_finish    Boolean?
+  Operator_finish String?
+  Date_finish     String?
+
+  @@map("factbuyorder")
+}
+
+model factbuyreturn {
+  id            Int      @id @default(autoincrement()) @map("N")
+  ReturnNo      String?
+  ReturnDate    String?
+  Supplier_N    Int?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pay     Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factbuyreturn")
+}
+
+model factbuysend {
+  id            Int      @id @default(autoincrement()) @map("N")
+  SendNo        String?
+  SendDate      String?
+  Supplier_N    Int?
+  DeliveryAddr  String?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factbuysend")
+}
+
+model factbuystockout {
+  id            Int      @id @default(autoincrement()) @map("N")
+  SendNo        String?
+  SendDate      String?
+  Supplier_N    Int?
+  DeliveryAddr  String?
+  OrderNo       String?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factbuystockout")
+}
+
+model factbuystockoutreturn {
+  id            Int      @id @default(autoincrement()) @map("N")
+  ReturnNo      String?
+  ReturnDate    String?
+  Supplier_N    Int?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factbuystockoutreturn")
+}
+
+model factmachine {
+  id            Int     @id @default(autoincrement()) @map("N")
+  Machine_code  String?
+  Machine_Name  String?
+  Machine_model String?
+  Department_N  Int?
+  Bz            String?
+
+  @@map("factmachine")
+}
+
+model factmade_workitem_tn {
+  id    Int     @id @default(autoincrement()) @map("N")
+  TDate String?
+
+  @@map("factmade_workitem_tn")
+}
+
+model factorder {
+  id              Int      @id @default(autoincrement()) @map("N")
+  FactOrderNo     String?
+  FactOrderDate   String?
+  Department_N    Int?
+  Type_order      String?
+  Date_s          String?
+  Date_z          String?
+  Customer_N      Int?
+  Operator        String?
+  Bz              String?
+  ZfFlage         Boolean?
+  Flage_wl        Boolean?
+  Operator_wl     String?
+  Date_wl         String?
+  Flage_pass      Boolean?
+  Operator_pass   String?
+  Date_pass       String?
+  Flage_finish    Boolean?
+  Operator_finish String?
+  Date_finish     String?
+
+  @@map("factorder")
+}
+
+model factsellorder {
+  id              Int      @id @default(autoincrement()) @map("N")
+  OrderNo         String?
+  OrderDate       String?
+  No_order        String?
+  Date_order      String?
+  Model_order     String?
+  Customer_N      Int?
+  InvoiceType     String?
+  Model_pay       String?
+  Package         String?
+  PayDateLine     String?
+  DeliveryDate    String?
+  DeliveryAddr    String?
+  Operator        String?
+  Bz              String?
+  Salor           String?
+  ZfFlage         Boolean?
+  Flage_pass      Boolean?
+  Operator_pass   String?
+  Date_pass       String?
+  Flage_finish    Boolean?
+  Operator_finish String?
+  Date_finish     String?
+
+  @@map("factsellorder")
+}
+
+model factsellreturn {
+  id            Int      @id @default(autoincrement()) @map("N")
+  ReturnNo      String?
+  ReturnDate    String?
+  Customer_N    Int?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factsellreturn")
+}
+
+model factsellsend {
+  id            Int      @id @default(autoincrement()) @map("N")
+  SendNo        String?
+  SendDate      String?
+  Customer_N    Int?
+  DeliveryAddr  String?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factsellsend")
+}
+
+model factsellstockin {
+  id            Int      @id @default(autoincrement()) @map("N")
+  SendNo        String?
+  SendDate      String?
+  Customer_N    Int?
+  DeliveryAddr  String?
+  OrderNo       String?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factsellstockin")
+}
+
+model factsellstockinreturn {
+  id            Int      @id @default(autoincrement()) @map("N")
+  ReturnNo      String?
+  ReturnDate    String?
+  Customer_N    Int?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pay     Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factsellstockinreturn")
+}
+
+model factstockoutreturn {
+  id            Int      @id @default(autoincrement()) @map("N")
+  FactsorNo     String?
+  FactsorDate   String?
+  Department_N  Int?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("factstockoutreturn")
+}
+
+model fina_look {
+  id             Int      @id @default(autoincrement()) @map("N")
+  Part_code      String?
+  Descript       String?
+  Type_name      String?
+  Model          String?
+  Unit           String?
+  Color          String?
+  Quantity_in    Decimal?
+  Quantity_stock Decimal?
+  Quantity_out   Decimal?
+  Cost_in        Decimal?
+  Cost_stock     Decimal?
+  Cost_out       Decimal?
+  Money_sell     Decimal?
+  Ml             Decimal?
+  Mlv            String?
+  Storage        String?
+
+  @@map("fina_look")
+}
+
+model hr_check {
+  id         Int     @id @default(autoincrement()) @map("N")
+  Employee_N Int?
+  CheckDate  String?
+  Title      String?
+  Content    String?
+  Result     String?
+  Checker    String?
+  Bz         String?
+
+  @@map("hr_check")
+}
+
+model hr_family {
+  id          Int     @id @default(autoincrement()) @map("N")
+  Employee_N  Int?
+  FName       String?
+  Relation    String?
+  CompanyName String?
+  Tel         String?
+  Zw          String?
+  Bz          String?
+
+  @@map("hr_family")
+}
+
+model hr_gz {
+  id            Int      @id @default(autoincrement()) @map("N")
+  GzNo          String?
+  GzDate        String?
+  Department    String?
+  Operator      String?
+  Date_gz       String?
+  Date_gz_year  String?
+  Date_gz_month String?
+  Bz            String?
+  ZfFlage       Boolean?
+
+  @@map("hr_gz")
+}
+
+model hr_gzcontent {
+  id              Int      @id @default(autoincrement()) @map("N")
+  E_code          String?
+  Name            String?
+  Sex             String?
+  Department_name String?
+  Zw              String?
+  Money_base      Decimal?
+  Money_s         Decimal?
+  Money_j         Decimal?
+  Money_tc        Decimal?
+  Money_jj        Decimal?
+  Money_bz_cy     Decimal?
+  Money_bz_jt     Decimal?
+  Money_bz_tx     Decimal?
+  Money_bz_cc     Decimal?
+  Money_bz_qt     Decimal?
+  Money_yf        Decimal?
+  GzNo            String?
+
+  @@map("hr_gzcontent")
+}
+
+model hr_ht {
+  id         Int      @id @default(autoincrement()) @map("N")
+  Employee_N Int?
+  HtNo       String?
+  Type_ht    String?
+  BeginDate  String?
+  EndDate    String?
+  Year_ht    String?
+  Money_ht   Decimal?
+  Day_test   String?
+  Money_test Decimal?
+  Bz         String?
+
+  @@map("hr_ht")
+}
+
+model hr_jf {
+  id         Int      @id @default(autoincrement()) @map("N")
+  Employee_N Int?
+  JfDate     String?
+  Type       String?
+  Reason     String?
+  Content    String?
+  Money_jf   Decimal?
+  Bz         String?
+
+  @@map("hr_jf")
+}
+
+model hr_leave {
+  id         Int     @id @default(autoincrement()) @map("N")
+  Employee_N Int?
+  LeaveDate  String?
+  Type_leave String?
+  MoneyDate  String?
+  Bz         String?
+
+  @@map("hr_leave")
+}
+
+model hr_money_gz {
+  id              Int      @id @default(autoincrement()) @map("N")
+  Employee_N      Int?
+  E_code          String?
+  Name            String?
+  Sex             String?
+  Department_N    Int?
+  Department_name String?
+  Zw              String?
+  Money_base      Decimal?
+  Money_s         Decimal?
+  Money_j         Decimal?
+  Money_tc        Decimal?
+  Money_jj        Decimal?
+  Money_bz_cy     Decimal?
+  Money_bz_jt     Decimal?
+  Money_bz_tx     Decimal?
+  Money_bz_cc     Decimal?
+  Money_bz_qt     Decimal?
+  Money_yf        Decimal?
+  GzNo            String?
+  Operator        String?
+
+  @@map("hr_money_gz")
+}
+
+model hr_trains {
+  id          Int      @id @default(autoincrement()) @map("N")
+  Employee_N  Int?
+  BeginDate   String?
+  EndDate     String?
+  Content     String?
+  Money_train Decimal?
+  TrainTital  String?
+  Bz          String?
+
+  @@map("hr_trains")
+}
+
+model hr_tx {
+  id           Int      @id @default(autoincrement()) @map("N")
+  Employee_N   Int?
+  TxDate       String?
+  Money_tx_old Decimal?
+  Money_tx     Decimal?
+  Bz           String?
+
+  @@map("hr_tx")
+}
+
+model hr_workexp {
+  id             Int     @id @default(autoincrement()) @map("N")
+  Employee_N     Int?
+  BeginDate      String?
+  EndDate        String?
+  Companyname    String?
+  Departmentname String?
+  Zw             String?
+  Bz             String?
+
+  @@map("hr_workexp")
+}
+
+model hr_workmove {
+  id                  Int     @id @default(autoincrement()) @map("N")
+  Employee_N          Int?
+  MoveDate            String?
+  Reason              String?
+  Department_old_name String?
+  Department_N        Int?
+  Zw_old              String?
+  Zw                  String?
+  Bz                  String?
+
+  @@map("hr_workmove")
+}
+
+model hr_zz {
+  id         Int     @id @default(autoincrement()) @map("N")
+  Employee_N Int?
+  ZzDate     String?
+  Bz         String?
+
+  @@map("hr_zz")
+}
+
+model ht_pay {
+  id             Int      @id @default(autoincrement()) @map("N")
+  HtNo           String?
+  Name           String?
+  Salor          String?
+  Date_pay       String?
+  Date_pay_year  String?
+  Date_pay_month String?
+  Money_pay      Decimal?
+  Date_opr       String?
+  Operator       String?
+  Bz             String?
+  ZfFlage        Boolean?
+
+  @@map("ht_pay")
+}
+
+model hy {
+  id Int     @id @default(autoincrement()) @map("N")
+  Hy String?
+
+  @@map("hy")
+}
+
+model invoicetype {
+  id          Int      @id @default(autoincrement()) @map("N")
+  Id          Int?
+  Invoicetype String?
+  Tax         Decimal?
+
+  @@map("invoicetype")
+}
+
+model logsys {
+  id          Int     @id @default(autoincrement()) @map("N")
+  Type_source String?
+  No_source   String?
+  Type_opr    String?
+  Operator    String?
+  Date_opr    String?
+  Time_opr    String?
+  Bz          String?
+
+  @@map("logsys")
+}
+
+model monthfina {
+  id            Int      @id @default(autoincrement()) @map("N")
+  FinaDate      String?
+  Flage_fina    Boolean?
+  Operator_fina String?
+  Date_fina     String?
+
+  @@map("monthfina")
+}
+
+model partinf {
+  id         Int      @id @default(autoincrement())
+  Part_code  String?
+  Descript   String?
+  Dw         String?
+  Quantity   Decimal?
+  Buy_price  Decimal?
+  Sell_price Decimal?
+  Pinyin     String?
+
+  @@map("partinf")
+}
+
+model pay_money {
+  id          Int      @id @default(autoincrement()) @map("N")
+  ReceiveNo   String?
+  PayDateLine String?
+  Pay_date    String?
+  InvoiceType String?
+  Total_money Decimal?
+  PayNo       String?
+  Paymoney    Decimal?
+  Operator    String?
+  Bz          String?
+  KpNo        String?
+  Flage_kp    Boolean?
+  Fpay        String?
+  Fkp         String?
+
+  @@map("pay_money")
+}
+
+model paymethod {
+  id        Int     @id @default(autoincrement()) @map("N")
+  Id        Int?
+  Paymethod String?
+  Note      String?
+
+  @@map("paymethod")
+}
+
+model paytype {
+  id   Int     @id @default(autoincrement()) @map("N")
+  Id   Int?
+  Name String?
+
+  @@map("paytype")
+}
+
+model price_type {
+  id            Int      @id @default(autoincrement()) @map("N")
+  Price_type    String?
+  Bl_price_type Decimal?
+
+  @@map("price_type")
+}
+
+model sellcash {
+  id            Int      @id @default(autoincrement()) @map("N")
+  SellNo        String?
+  SellDate      String?
+  Customer_N    Int?
+  InvoiceType   String?
+  DeliveryAddr  String?
+  Paymethod     String?
+  Money_fina    Decimal?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("sellcash")
+}
+
+model sellkp {
+  id            Int      @id @default(autoincrement()) @map("N")
+  KpNo          String?
+  KpDate        String?
+  Customer_N    Int?
+  Money_kp      Decimal?
+  Invoicetype   String?
+  Money_tax     Decimal?
+  No_kp         String?
+  Operator      String?
+  Date_opr      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+  Bz_pass       String?
+
+  @@map("sellkp")
+}
+
+model sellkpcontent {
+  id          Int      @id @default(autoincrement()) @map("N")
+  KpNo        String?
+  N_source    Int?
+  Type_source String?
+  Quantity    Decimal?
+
+  @@map("sellkpcontent")
+}
+
+model sellorder {
+  id              Int      @id @default(autoincrement()) @map("N")
+  OrderNo         String?
+  OrderDate       String?
+  No_order        String?
+  Date_order      String?
+  Model_order     String?
+  Customer_N      Int?
+  InvoiceType     String?
+  Model_pay       String?
+  Package         String?
+  PayDateLine     String?
+  DeliveryDate    String?
+  DeliveryAddr    String?
+  Operator        String?
+  Bz              String?
+  Salor           String?
+  ZfFlage         Boolean?
+  Flage_pass      Boolean?
+  Operator_pass   String?
+  Date_pass       String?
+  Flage_finish    Boolean?
+  Operator_finish String?
+  Date_finish     String?
+
+  @@map("sellorder")
+}
+
+model sellpay {
+  id             Int      @id @default(autoincrement()) @map("N")
+  PayNo          String?
+  PayDate        String?
+  Customer_N     Int?
+  Company_base_N Int?
+  Money_kp       Decimal?
+  Date_kp        String?
+  Invoicetype    String?
+  Money_pay      Decimal?
+  Money_cash     Decimal?
+  Paymethod      String?
+  No_pay         String?
+  Operator       String?
+  Date_opr       String?
+  Bz             String?
+  ZfFlage        Boolean?
+  Flage_pass     Boolean?
+  Operator_pass  String?
+  Date_pass      String?
+  Bz_pass        String?
+
+  @@map("sellpay")
+}
+
+model sellpaycontent {
+  id          Int     @id @default(autoincrement()) @map("N")
+  PayNo       String?
+  N_source    Int?
+  Type_source String?
+
+  @@map("sellpaycontent")
+}
+
+model sellreturn {
+  id            Int      @id @default(autoincrement()) @map("N")
+  ReturnNo      String?
+  ReturnDate    String?
+  Customer_N    Int?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("sellreturn")
+}
+
+model sellsend {
+  id            Int      @id @default(autoincrement()) @map("N")
+  SendNo        String?
+  SendDate      String?
+  Customer_N    Int?
+  DeliveryAddr  String?
+  Salor         String?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("sellsend")
+}
+
+model stockbad {
+  id            Int      @id @default(autoincrement()) @map("N")
+  SbadNo        String?
+  SbadDate      String?
+  Storage_inf_N Int?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("stockbad")
+}
+
+model stockoutin {
+  id            Int      @id @default(autoincrement()) @map("N")
+  BillNo        String?
+  BillDate      String?
+  Storage_out_N Int?
+  Storage_in_N  Int?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("stockoutin")
+}
+
+model stockpc {
+  id            Int      @id @default(autoincrement()) @map("N")
+  PcNo          String?
+  PcDate        String?
+  Date_pc_old   String?
+  Date_pc       String?
+  Storage_inf_N Int?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+
+  @@map("stockpc")
+}
+
+model stockpd {
+  id            Int      @id @default(autoincrement()) @map("N")
+  PdNo          String?
+  PdDate        String?
+  Storage_inf_N Int?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+
+  @@map("stockpd")
+}
+
+model stockpdcontent {
+  id                Int      @id @default(autoincrement()) @map("N")
+  Stockpd_N         Int?
+  Part_code         String?
+  Descript          String?
+  Dw                String?
+  Quantity_expected Decimal?
+  Quantity_actual   Decimal?
+
+  @@map("stockpdcontent")
+}
+
+model storage_inf {
+  id              Int      @id @default(autoincrement()) @map("N")
+  Storage         String?
+  Location        String?
+  Storage_memo    String?
+  Kuwei_use       String?
+  Default_storage String?
+  Flage_default   Boolean?
+
+  @@map("storage_inf")
+}
+
+model supplier {
+  id              Int      @id @default(autoincrement()) @map("N")
+  Id              Int?
+  Supplier        String?
+  Code            String?
+  Pinyin          String?
+  Birthday        String?
+  Supplier_type_N Int?
+  PyIndex         String?
+  TtlName         String?
+  Area            String?
+  Man             String?
+  Mp              String?
+  Zw              String?
+  Tel             String?
+  Fax             String?
+  QQ              String?
+  Email           String?
+  Postcode        String?
+  Address         String?
+  Bank            String?
+  Accout          String?
+  TaxNo           String?
+  Note            String?
+  Add_rate        Int?
+  Mobile_phone    String?
+  Money_base      Decimal?
+  Pre_s_money     Decimal?
+  Pre_f_money     Decimal?
+  Employee_N      Int?
+  Flage_pass      Boolean?
+  Operator_pass   String?
+  Date_pass       String?
+
+  @@map("supplier")
+}
+
+model supplier_gz {
+  id         Int     @id @default(autoincrement()) @map("N")
+  Supplier_N Int?
+  Date_gz    String?
+  Date_warn  String?
+  Content    String?
+  Result     String?
+
+  @@map("supplier_gz")
+}
+
+model supplier_man {
+  id         Int     @id @default(autoincrement()) @map("N")
+  Supplier_N Int?
+  Man        String?
+  Zw         String?
+  Tel        String?
+  Phone      String?
+  Bz         String?
+
+  @@map("supplier_man")
+}
+
+model supplier_photo {
+  id               Int    @id @default(autoincrement()) @map("N")
+  Supplier_N       Int?
+  Supplier_photo_a Bytes?
+  Supplier_photo_b Bytes?
+  Supplier_photo_c Bytes?
+  Supplier_photo_d Bytes?
+
+  @@map("supplier_photo")
+}
+
+model supplier_type {
+  id            Int     @id @default(autoincrement()) @map("N")
+  Supplier_type String?
+
+  @@map("supplier_type")
+}
+
+model sv_getoff {
+  id       Int      @id @default(autoincrement()) @map("N")
+  GbNo     String?
+  GbDate   String?
+  GbTime   String?
+  Man_old  String?
+  Man_new  String?
+  Money_yy Decimal?
+  Money_jj Decimal?
+  Money_sj Decimal?
+  Money_xf Decimal?
+  Money_jd Decimal?
+  Money_gz Decimal?
+  Operator String?
+  ZfFlage  Int?
+
+  @@map("sv_getoff")
+}
+
+model sv_hy {
+  id               Int      @id @default(autoincrement()) @map("N")
+  Id_code          String?
+  Id_date          String?
+  Name             String?
+  E_code           String?
+  Tel              String?
+  Type             String?
+  Birthday         String?
+  Address          String?
+  Email            String?
+  Zk               Decimal?
+  Flage_zk         Boolean
+  Flage_zk_content String?
+  Bz               String?
+  Salor            String?
+  Jz_date          String?
+  Flage_yx         Boolean
+  Flage_yx_content String?
+  Photo            Bytes?
+  Jf               Decimal?
+  Hy_money         Decimal?
+
+  @@map("sv_hy")
+}
+
+model sv_hy_history {
+  id          Int      @id @default(autoincrement()) @map("N")
+  Hy_N        Int?
+  Jf_old      Decimal?
+  Money_old   Decimal?
+  Jf          Decimal?
+  Money_cz    Decimal?
+  H_date      String?
+  Flage_money Boolean
+  Bz          String?
+
+  @@map("sv_hy_history")
+}
+
+model sv_jfzk {
+  id Int      @id @default(autoincrement()) @map("N")
+  Jf Decimal?
+  Zk Decimal?
+
+  @@map("sv_jfzk")
+}
+
+model sv_money_jf {
+  id       Int      @id @default(autoincrement()) @map("N")
+  Type_xm  String?
+  Flage_xm Int?
+  Money_jf Decimal?
+
+  @@map("sv_money_jf")
+}
+
+model sv_price {
+  id             Int      @id @default(autoincrement()) @map("N")
+  Sv_room_type_N Int?
+  Quantity       Decimal?
+  Price          Decimal?
+  Bz             String?
+
+  @@map("sv_price")
+}
+
+model sv_quan {
+  id       Int      @id @default(autoincrement()) @map("N")
+  Quan     String?
+  Price    Decimal?
+  Quantity Decimal?
+  Bz       String?
+
+  @@map("sv_quan")
+}
+
+model sv_room {
+  id          Int     @id @default(autoincrement()) @map("N")
+  RoomNo      String?
+  Room_type_N Int?
+  Room_state  String?
+  Area        String?
+  Servicer    String?
+  Flage_room  Int?
+  SvNo        String?
+
+  @@map("sv_room")
+}
+
+model sv_room_type {
+  id         Int      @id @default(autoincrement()) @map("N")
+  Room_type  String?
+  Room_price Decimal?
+  Room_hold  Int?
+  Room_money Decimal?
+  Flage_room Int?
+
+  @@map("sv_room_type")
+}
+
+model sv_server {
+  id               Int     @id @default(autoincrement()) @map("N")
+  SvNo             String?
+  SvDate           String?
+  SvTime           String?
+  SvDate_z         String?
+  SvTime_z         String?
+  Sv_room_N        Int?
+  Flage_room       Int?
+  Quantity_man     Int?
+  Servicer         String?
+  Bz               String?
+  Operator         String?
+  ZfFlage          Int?
+  Flage_finish     Int?
+  Sv_room_N_parent Int?
+
+  @@map("sv_server")
+}
+
+model sv_server_content {
+  id           Int      @id @default(autoincrement()) @map("N")
+  SvNo         String?
+  Xm_N         Int?
+  Flage_xm     Int?
+  Price_sell   Decimal?
+  Quantity     Decimal?
+  Date_s       String?
+  Time_s       String?
+  Date_z       String?
+  Time_z       String?
+  Bz           String?
+  Flage_finish Int?
+
+  @@map("sv_server_content")
+}
+
+model sv_server_content_choose {
+  id                  Int      @id @default(autoincrement()) @map("N")
+  Sv_server_content_N Int?
+  Xm_N                Int?
+  Flage_xm            Int?
+  XmNo                String?
+  Xm                  String?
+  Price_sell          Decimal?
+  Quantity            Decimal?
+  Total_money         Decimal?
+  Bz                  String?
+  Flage_add           Int?
+  Flage_a             String?
+  Flage_finish        Int?
+  Flage_f             String?
+  Datetime_s          String?
+  Sv_room_N           Int?
+  RoomNo              String?
+  Servicer            String?
+
+  @@map("sv_server_content_choose")
+}
+
+model sv_server_ding {
+  id         Int      @id @default(autoincrement()) @map("N")
+  Date_ding  String?
+  Time_ding  String?
+  Man        String?
+  Tel        String?
+  Sv_room_N  Int?
+  Flage_room Int?
+  Date_s     String?
+  Time_s     String?
+  Date_z     String?
+  Time_z     String?
+  Bz         String?
+  Flage_qx   Boolean?
+  Operator   String?
+  ZfFlage    Int?
+
+  @@map("sv_server_ding")
+}
+
+model sv_server_jz {
+  id         Int      @id @default(autoincrement()) @map("N")
+  JzNo       String?
+  JzDate     String?
+  JzTime     String?
+  Sv_room_N  Int?
+  Flage_room Int?
+  Sv_hy_N    Int?
+  Zk_hy      Decimal?
+  Flage_hy   Boolean?
+  Money_hy   Decimal?
+  Flage_cash Boolean?
+  Money_cash Decimal?
+  Flage_quan Boolean?
+  Money_quan Decimal?
+  Flage_jz   Int?
+  Bz         String?
+  Operator   String?
+  ZfFlage    Int?
+
+  @@map("sv_server_jz")
+}
+
+model sv_server_jz_content {
+  id   Int     @id @default(autoincrement()) @map("N")
+  JzNo String?
+  SvNo String?
+
+  @@map("sv_server_jz_content")
+}
+
+model sv_server_sell_ba {
+  id       Int      @id @default(autoincrement()) @map("N")
+  SbNo     String?
+  SbDate   String?
+  SbTime   String?
+  Money_jl Decimal?
+  Money_zl Decimal?
+  Operator String?
+  ZfFlage  Int?
+
+  @@map("sv_server_sell_ba")
+}
+
+model sv_server_sell_ba_content {
+  id         Int      @id @default(autoincrement()) @map("N")
+  SbNo       String?
+  Xm_N       Int?
+  Flage_xm   Int?
+  Price_sell Decimal?
+  Quantity   Decimal?
+
+  @@map("sv_server_sell_ba_content")
+}
+
+model sv_service {
+  id        Int      @id @default(autoincrement()) @map("N")
+  ServiceNo String?
+  Service   String?
+  Price     Decimal?
+  Pinyin    String?
+  Bz        String?
+
+  @@map("sv_service")
+}
+
+model sv_service_inone {
+  id              Int      @id @default(autoincrement()) @map("N")
+  Service_inoneNo String?
+  Service_inone   String?
+  Pinyin          String?
+  Price           Decimal?
+
+  @@map("sv_service_inone")
+}
+
+model sv_service_inone_content {
+  id                 Int      @id @default(autoincrement()) @map("N")
+  Xm_N               Int?
+  Flage_xm           Int?
+  Quantity           Decimal?
+  Price              Decimal?
+  Sv_service_inone_N Int?
+
+  @@map("sv_service_inone_content")
+}
+
+model sv_service_inone_content_choose {
+  id          Int      @id @default(autoincrement()) @map("N")
+  Xm_N        Int?
+  Flage_xm    Int?
+  XmNo        String?
+  Xm          String?
+  Price       Decimal?
+  Quantity    Decimal?
+  Total_money Decimal?
+
+  @@map("sv_service_inone_content_choose")
+}
+
+model sv_sys {
+  id       Int      @id @default(autoincrement()) @map("N")
+  Print_s  String?
+  Print_z  String?
+  Money_jf Decimal?
+  Zk_min   Decimal?
+
+  @@map("sv_sys")
+}
+
+model workitem_made {
+  id            Int     @id @default(autoincrement()) @map("N")
+  Workitem_made String?
+  Bz            String?
+
+  @@map("workitem_made")
+}
+
+model workitem_madetoworkitem {
+  id              Int     @id @default(autoincrement()) @map("N")
+  Workitem_made_N Int?
+  Workitem        String?
+
+  @@map("workitem_madetoworkitem")
+}
+
+model xlno {
+  id Int     @id @default(autoincrement()) @map("N")
+  Zc String?
+  Xl String?
+
+  @@map("xlno")
+}
+
+model yfk {
+  id         Int      @id @default(autoincrement()) @map("N")
+  Customer_N Int?
+  Yf_money   Decimal?
+  YfNo       String?
+  YfDate     String?
+  Operator   String?
+  Bz         String?
+  ZfFlage    Boolean?
+
+  @@map("yfk")
+}
+
+model yfs {
+  id         Int      @id @default(autoincrement()) @map("N")
+  Id         Int?
+  CsNo       String?
+  Cs_money   Decimal?
+  Cst_money  Decimal?
+  Csk_money  Decimal?
+  Csy_money  Decimal?
+  Customer_N Int?
+  Operator   String?
+
+  @@map("yfs")
+}
+
+model ysk {
+  id         Int      @id @default(autoincrement()) @map("N")
+  Customer_N Int?
+  Ys_money   Decimal?
+  YsNo       String?
+  YsDate     String?
+  Operator   String?
+  Bz         String?
+  ZfFlage    Boolean?
+
+  @@map("ysk")
+}
+
+model zw {
+  id Int     @id @default(autoincrement()) @map("N")
+  Zw String?
+
+  @@map("zw")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  email     String?  @unique
+  phone     String?
+  name      String?
+  avatar    String?
+  status    Int      @default(1)
+  roleId    Int?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  role      Role?    @relation(fields: [roleId], references: [id])
+
+  @@index([roleId])
+  @@index([status])
+  @@map("sys_user")
+}
+
+model Role {
+  id              Int              @id @default(autoincrement())
+  name            String           @unique
+  code            String           @unique
+  description     String?
+  status          Int              @default(1)
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  rolePermissions RolePermission[]
+  users           User[]
+
+  @@map("sys_role")
+}
+
+model Permission {
+  id              Int              @id @default(autoincrement())
+  name            String
+  code            String           @unique
+  type            String           @map("type")
+  parentId        Int?             @map("parent_id")
+  path            String?
+  icon            String?
+  sort            Int              @default(0)
+  status          Int              @default(1)
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  rolePermissions RolePermission[]
+
+  @@map("sys_permission")
+}
+
+model RolePermission {
+  id           Int        @id @default(autoincrement())
+  roleId       Int        @map("role_id")
+  permissionId Int        @map("permission_id")
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  role         Role       @relation(fields: [roleId], references: [id])
+
+  @@unique([roleId, permissionId])
+  @@map("sys_role_permission")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int?     @map("user_id")
+  userName   String?  @map("user_name")
+  module     String
+  action     String
+  targetId   Int?     @map("target_id")
+  targetName String?  @map("target_name")
+  detail     String?
+  ip         String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([module])
+  @@index([action])
+  @@index([createdAt])
+  @@map("sys_audit_log")
+}
+
+model outbound {
+  id            Int            @id @default(autoincrement())
+  OutboundNo    String?
+  OutboundDate  String?
+  Worker        String?
+  Department_N  Int?
+  Operator      String?
+  Bz            String?
+  ZfFlage       Boolean?
+  Flage_pass    Boolean?
+  Operator_pass String?
+  Date_pass     String?
+  items         outbounditem[]
+
+  @@map("outbound")
+}
+
+model outbounditem {
+  id         Int      @id @default(autoincrement())
+  Outbound_N Int
+  Part_code  String?
+  Descript   String?
+  Quantity   Decimal?
+  Price      Decimal?
+  Amount     Decimal?
+  outbound   outbound @relation(fields: [Outbound_N], references: [id])
+
+  @@map("outbounditem")
+}

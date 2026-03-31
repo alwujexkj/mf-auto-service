@@ -1,0 +1,33 @@
+{
+  "name": "mf-auto-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "美孚汽修系统 - Web重构版",
+  "scripts": {
+    "dev": "pnpm run --parallel dev:web dev:server",
+    "dev:web": "pnpm --filter web dev",
+    "dev:server": "pnpm --filter server dev",
+    "build": "pnpm run --parallel build:web build:server",
+    "build:web": "pnpm --filter web build",
+    "build:server": "pnpm --filter server build",
+    "lint": "pnpm run --parallel lint:web lint:server",
+    "test": "pnpm run --parallel test:web test:server",
+    "db:generate": "pnpm --filter server prisma generate",
+    "db:push": "pnpm --filter server prisma db push",
+    "db:migrate": "pnpm --filter server prisma migrate dev",
+    "db:studio": "pnpm --filter server prisma studio"
+  },
+  "keywords": [
+    "auto-service",
+    "repair-shop",
+    "4s",
+    "vue3",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
